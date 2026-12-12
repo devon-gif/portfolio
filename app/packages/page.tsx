@@ -9,7 +9,7 @@ import { fraunces } from "@/components/marketing/studioFont";
 import { FEATURED_VIDEOS } from "@/components/marketing/media";
 
 const DESCRIPTION =
-  "Fixed-scope investor decks, websites and dashboards, plus monthly creative capacity from $1,299. Clear scope, revisions and timing agreed before kickoff.";
+  "Hospitality design and motion from $1,299 per month, with one-time pilots and custom projects. Clear scope, revisions and timing agreed before kickoff.";
 
 export const metadata: Metadata = {
   title: "Packages & Creative Support",
@@ -91,13 +91,13 @@ export default function PackagesPage() {
             Creative support, scoped around your project.
           </h1>
           <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-[var(--st-ink-soft)]">
-            Start with an investor presentation, website or dashboard. For recurring design, motion and campaign work, reserve a defined amount of monthly creative capacity.
+            Compare monthly design support with a 30-day pilot. For a one-time website, investor deck or dashboard, we can agree on a separate scope.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href="#pricing" className="st-btn">
               See pricing <span aria-hidden>→</span>
             </a>
-            <Link href="/devon/investor-deal-rooms" className="st-btn-ghost">
+            <Link href="/#work" className="st-btn-ghost">
               See the work
             </Link>
           </div>

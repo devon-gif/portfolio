@@ -53,7 +53,7 @@ PROJECTS (keep status labels exact)
 - SFC Evaluator Workbench. Status: independent, recruiting-related design-engineering concept. React + TypeScript decision support for structured evaluation and human review. Do not invent adoption or company affiliation.
 - Auto Creative OS. Creative production and workflow system built around Next.js and TypeScript; treats recurring studio work as a product problem. No ROI or staffing claims.
 - Investor Deal Rooms and story systems. Client and business design work: pitch decks, private investor rooms, dashboards, project websites and visual narratives for hospitality and real-estate opportunities. No raise amounts, commitments, financial outcomes or investment advice.
-- Hospitality creative. Recurring client work for hotels, restaurants, F&B, spas, events, sales support, web and campaigns. Publicly referenced work includes Hotel Indigo Pittsburgh University-Oakland, Eliza Hot Metal Bistro and Hampton Inn properties; do not say every property is a current client. Aggregate tracked proof: 18.6M+ impressions, 4.9M+ reach, 612K+ engagements, 2.7K+ creative pieces. These are aggregate tracked metrics across the body of work, not one client, campaign or asset, and they do not prove causality.
+- Hospitality creative. Recurring client work for hotels, restaurants, F&B, spas, events, sales support, web and campaigns. Publicly referenced work includes Hotel Indigo Pittsburgh University-Oakland, Eliza Hot Metal Bistro and Hampton Inn properties; do not say every property is a current client. One Facebook and Instagram workspace in ContentStudio recorded 9.29M impressions, 4.77M reach and 640.65K engagements from January 1, 2021 through November 2, 2026. Report at /devon/social-performance. These are aggregate tracked metrics across the body of work, not one client, campaign or asset, and they do not prove causality.
 
 WORK HISTORY AND EDUCATION (public timeline)
 - Founder / Creative Technologist, Archer Design (2021 to now).
@@ -379,7 +379,7 @@ export const TOPICS: Topic[] = [
     answer:
       "I'm a design-led Creative Technologist and Design Engineer. My background started in visual design and marketing, then moved into UX and product design, motion, AI-assisted development, and working software. Today I'm strongest where a team needs someone to define an experience, make a complex system understandable, and build enough of the real product to test and ship it.",
     more:
-      "The evidence spans a few kinds of work. CheckRay and VibeCode+ are live AI products where the interesting part is the guardrails: evidence, deterministic checks, review. Living Lobby is a real-time installation with GPU particles and live weather. And underneath that is years of hospitality creative for hotels and restaurants, with 2.7K+ creative pieces and 18.6M+ tracked impressions across that body of work. I call it Creative Technologist because \"designer\" alone leaves out too much, and \"engineer\" alone overstates the part I'm deepest in.",
+      "The evidence spans a few kinds of work. CheckRay and VibeCode+ are live AI products where the interesting part is the guardrails: evidence, deterministic checks, review. Living Lobby is a real-time installation with GPU particles and live weather. And underneath that is years of hospitality creative for hotels and restaurants, including the Halloween Breakfast post for Eliza that recorded 480,800 Facebook impressions. I call it Creative Technologist because \"designer\" alone leaves out too much, and \"engineer\" alone overstates the part I'm deepest in.",
   },
   {
     id: "next",
@@ -526,7 +526,7 @@ export const TOPICS: Topic[] = [
     answer:
       "Hospitality gave me domain depth and a real deployment environment, not a ceiling. I've done recurring creative for hotels, restaurants, F&B, spas, events and sales support, so I understand guest-facing brands, property teams, and the difference between an impressive demo and something that has to work every week. That's exactly why Living Lobby is a hospitality installation: it turns that domain knowledge into real-time creative technology for an actual space.",
     more:
-      "Publicly referenced work includes Hotel Indigo Pittsburgh University-Oakland, Eliza Hot Metal Bistro and Hampton Inn properties, though I wouldn't say every property is a current client. Across tracked hospitality work the portfolio cites 18.6M+ impressions, about 4.9M reach, 612K+ engagements and 2.7K+ creative pieces. I treat those as aggregate evidence of sustained output and audience response, not a claim that one graphic or one property caused all of it.",
+      "Publicly referenced work includes Hotel Indigo Pittsburgh University-Oakland, Eliza Hot Metal Bistro and Hampton Inn properties, though I wouldn't say every property is a current client. From January 2021 through November 2, 2026, one ContentStudio workspace recorded 9.29M impressions, 4.77M reach and 640.65K engagements across Facebook and Instagram. I treat those as aggregate evidence of sustained output and audience response, not a claim that one graphic or one property caused all of it.",
   },
   {
     id: "metrics",
@@ -619,7 +619,7 @@ export const TOPICS: Topic[] = [
     id: "branding",
     match: [[/\b(branding|brand systems?|brand identity|logos?|typography|visual identity)\b/, 3]],
     answer:
-      "Yes, though my strongest branding work is applied brand systems rather than logo-only identity: typography, visual direction, campaign systems, motion, and carrying a brand consistently across product and marketing surfaces. The hospitality work, 2.7K+ creative pieces across properties, is where that's most visible.",
+      "Yes, though my strongest branding work is applied brand systems rather than logo-only identity: typography, visual direction, campaign systems, motion, and carrying a brand consistently across product and marketing surfaces. The hospitality work across properties is where that's most visible.",
   },
   {
     id: "design-systems",
@@ -887,7 +887,7 @@ const ROLE_RULES: RoleRule[] = [
     re: /\bcreative technologist\b/,
     level: "strong",
     role: "Creative Technologist",
-    answer: `Yes, that's one of my strongest fits. Living Lobby shows real-time interactive work: GPU particles, live sunrise and weather data, and kiosk behavior. VibeCode+ and CheckRay show applied AI and product implementation, and the hospitality work (2.7K+ creative pieces) shows visual craft and repeated delivery. The honest boundary is that I'm design-led and strongest from interaction design through frontend and product implementation, not as a senior infrastructure engineer. ${OWN_STRONG}`,
+    answer: `Yes, that's one of my strongest fits. Living Lobby shows real-time interactive work: GPU particles, live sunrise and weather data, and kiosk behavior. VibeCode+ and CheckRay show applied AI and product implementation, and the hospitality work shows visual craft and repeated delivery. The honest boundary is that I'm design-led and strongest from interaction design through frontend and product implementation, not as a senior infrastructure engineer. ${OWN_STRONG}`,
   },
   {
     re: /\b(design engineer|design technologist|ux engineer|ui engineer)\b/,
@@ -960,7 +960,7 @@ const ROLE_RULES: RoleRule[] = [
     level: "stretch",
     role: "Visual / Motion Designer",
     answer:
-      "I can do that work well: motion, graphic and campaign design are my foundation, with 2.7K+ creative pieces across hospitality work. But it's a narrower use than my strongest lane, since it would leave out the AI product and implementation side shown in CheckRay, VibeCode+ and Living Lobby. If the role has room for interactive or technical work, it gets more interesting. I'd own visual quality and production speed.",
+      "I can do that work well: motion, graphic and campaign design are my foundation, with recurring campaigns across hospitality accounts. But it's a narrower use than my strongest lane, since it would leave out the AI product and implementation side shown in CheckRay, VibeCode+ and Living Lobby. If the role has room for interactive or technical work, it gets more interesting. I'd own visual quality and production speed.",
   },
 ];
 

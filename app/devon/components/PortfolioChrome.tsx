@@ -10,17 +10,12 @@ import sub from "../subpage.module.css";
  * Links mirror the homepage nav; project pages highlight Work.
  */
 
+export type NavKey = "work" | "investor" | "hospitality" | "illustration" | "ai" | "skills" | "about";
 const LINKS = [
-  { href: "/devon#work", label: "Work", key: "work" },
-  { href: "/devon/investor-deal-rooms#decks", label: "Investor decks", key: "investor" },
-  { href: "/devon/hospitality", label: "Hospitality", key: "hospitality" },
-  { href: "/devon/illustration", label: "Illustration", key: "illustration" },
-  { href: "/devon#ask-ai", label: "AI", key: "ai" },
-  { href: "/devon#skills", label: "Skills", key: "skills" },
-  { href: "/devon#about", label: "About", key: "about" },
-] as const;
-
-export type NavKey = (typeof LINKS)[number]["key"];
+  {key: "work", label: "Work", href: "/devon#work"},
+  {key: "about", label: "About", href: "/devon#about"},
+  {key: "resume", label: "Résumé", href: "/devon/resume.pdf"},
+];
 
 export function PortfolioNav({ current }: { current: NavKey }) {
   return (
@@ -30,15 +25,15 @@ export function PortfolioNav({ current }: { current: NavKey }) {
       </Link>
       <nav className={sub.navLinks} aria-label="Portfolio">
         {LINKS.map((l) => (
-          <Link key={l.key} href={l.href} aria-current={l.key === current ? "page" : undefined}>
+          <a key={l.key} href={l.href} aria-current={l.key === current ? "page" : undefined}>
             {l.label}
-          </Link>
+          </a>
         ))}
       </nav>
       <PortfolioMobileNav links={LINKS} current={current} />
-      <Link className={opus.cta} href="/contact">
-        Start a project <i aria-hidden="true">↗</i>
-      </Link>
+      <a className={opus.cta} data-direct-email href="mailto:heydevon@gmail.com">
+        Email Devon <i aria-hidden="true">↗</i>
+      </a>
     </header>
   );
 }
@@ -61,14 +56,16 @@ export function PortfolioContact({ title = "Let's build something people walk up
           <b /> Work with me
         </p>
         <h2>{title}</h2>
-        <Link className={opus.pill} href="/contact">
-          Start a conversation{" "}
+        <a className={opus.pill} data-direct-email href="mailto:heydevon@gmail.com">
+          Email Devon{" "}
           <i>
             <ArrowUpRight size={15} />
           </i>
-        </Link>
+        </a>
       </div>
       <div className={opus.links}>
+        <a className={opus.linkTile} href="/devon/resume.pdf"><span>Résumé (PDF)</span><ArrowUpRight /></a>
+        <Link className={opus.linkTile} href="/contact?service=project"><span>Start a project</span><ArrowUpRight /></Link>
         <a className={opus.linkTile} href="https://github.com/devon-gif" target="_blank" rel="noreferrer">
           <span>GitHub</span>
           <ArrowUpRight />

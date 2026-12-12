@@ -256,3 +256,27 @@
 .illustrationFeatureText small{display:block;color:#c3d2da;font-size:11px;line-height:1.55}
 @media(max-width:1000px){.illustrationFeature{grid-template-columns:1fr;gap:35px}.illustrationFeatureCover{max-width:640px;margin:0 auto}.illustrationFeatureText{max-width:720px}}
 @media(max-width:600px){.illustrationFeature{padding:27px}.illustrationFeatureText h2{font-size:3.1rem}.illustrationFeatureCover{border-width:6px}}
+
+.shell [id] { scroll-margin-top:90px }
+.shell > * { min-width:0 }
+.projectCopy h3 { overflow-wrap:anywhere; line-height:1; font-weight:620 }
+.projectCopy .summary { font-size:16px; line-height:1.55 }
+.projectCopy .tags { line-height:1.5 }
+.studioCopy .metricNote { font-size:12px; color:#c1cec5 }
+.studio .stats { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.studioCopy .pill { background:var(--lime); color:var(--ink)!important; font-size:14px; line-height:1.35 }
+.studioCopy .pill i { flex-shrink:0 }
+.studio .stats span { font-size:11px; color:#d8dfd8 }
+.shell .contactMain .pill { max-width:100%; overflow-wrap:anywhere }
+.shell .sectionHead h2,.shell .contactMain h2,.shell .aiIntro h2 { overflow-wrap:anywhere }
+@media(max-width:760px) {
+  .shell .media { min-height:0; padding:12px }
+  .shell .browserShot { aspect-ratio:16/10 }
+  .shell .projectCopy h3 { font-size:clamp(32px,9vw,46px); margin-top:14px }
+  .shell .studio { padding:22px }
+  .shell .studioCopy h3 { font-size:clamp(36px,11vw,52px) }
+  .shell .stats strong { font-size:clamp(19px,5vw,24px) }
+  .shell .stats span { font-size:10px }
+  .shell .studioLink { line-height:1.5 }
+  .shell .sectionHead,.shell .aiIntro { gap:20px }
+}

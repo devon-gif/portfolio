@@ -19,7 +19,7 @@ export function ContactLinkRewriter() {
         const isLegacyContactLink = LEGACY_CONTACT_HREFS.some((legacyHref) => href.startsWith(legacyHref));
         // Preserve project destinations and in-page navigation. Only legacy
         // email links should become contact-form links.
-        if (isLegacyContactLink) {
+        if (isLegacyContactLink && !anchor.hasAttribute("data-direct-email")) {
           anchor.setAttribute("href", "/contact");
           anchor.removeAttribute("target");
           anchor.removeAttribute("rel");

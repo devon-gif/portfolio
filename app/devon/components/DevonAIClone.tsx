@@ -23,7 +23,7 @@ type RecognitionCtor = new () => Recognition;
 const STARTERS = [
   "Would you fit a Creative Technologist role?",
   "What tools do you use?",
-  "Can you actually code?",
+  "What did you own on the Hotel Promo Generator?",
   "What is shipped in Living Lobby?",
 ];
 

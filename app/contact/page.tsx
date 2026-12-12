@@ -26,6 +26,28 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const plan = CREATIVE_PLANS.find((item) => item.id === query.plan);
   const initialService = plan ? "ongoing-creative" : CONTACT_SERVICES.find((item) => item.value === query.service)?.value ?? "";
   const engagement = plan ? `${plan.name}, ${plan.price}${plan.period === "one-time" ? " one-time" : plan.period}` : "";
+  if (initialService === "ongoing-creative") {
+    return (
+      <div className={`${fraunces.variable} archer-studio min-h-screen`}>
+        <StudioHeader />
+        <main className="mx-auto max-w-2xl px-5 py-12 md:py-16">
+          <span className="st-kicker">Hospitality creative</span>
+          <h1 className="mt-4 font-serif text-[clamp(32px,4.5vw,52px)] leading-[1.06] text-[var(--st-ink)]">
+            What’s coming up at your property?
+          </h1>
+          <p className="mt-5 leading-relaxed text-[var(--st-ink-soft)]">
+            Tell me about your next offer, event or busy season. I’ll suggest a first piece and the level of support that fits.
+          </p>
+          <p className="mt-3 text-sm text-[var(--st-ink)]">Prefer to talk? <a href={CALENDLY_URL} className="underline underline-offset-4">Book a 30-minute intro ↗</a></p>
+          <div className="st-panel mt-8 p-5 md:p-8">
+            <ContactForm key={plan?.id ?? initialService} initialService={initialService} engagement={engagement} />
+          </div>
+          <p className="mt-7 text-sm text-[var(--st-ink-soft)]">Need a website, dashboard or presentation? <Link className="underline" href="/contact?service=project">Start a project</Link></p>
+        </main>
+        <StudioFooter />
+      </div>
+    );
+  }
   return (
     <div className={`${fraunces.variable} archer-studio min-h-screen`}>
       <StudioHeader />

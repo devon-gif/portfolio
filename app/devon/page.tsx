@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { absoluteUrl } from "@/lib/seo";
 import DevonAIClone from "./components/DevonAIClone";
-import { HeroColorField } from "./components/HeroColorField";
-import LivingLobbyPreview from "./components/LivingLobbyPreview";
 import AuraLivePreview from "./components/AuraLivePreview";
 import LiveSitePreview from "./components/LiveSitePreview";
 import ProjectVideo from "./components/ProjectVideo";
 import StudioReel from "./components/StudioReel";
-import OpusClock from "./components/OpusClock";
 import ClientBrands from "./components/ClientBrands";
 import { PortfolioNav } from "./components/PortfolioChrome";
+import LobbyDemo from "./components/LobbyDemo";
+import feature from "./feature.module.css";
 import styles from "./opus.module.css";
 
 const PAGE_TITLE = "Devon Archer — Creative Technologist | Motion & AI Creative Systems";
@@ -88,9 +87,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: absoluteUrl("/devon/projects/vibecode-neon-code-repair-hero.png"),
-        width: 1200,
-        height: 630,
+        url: absoluteUrl("/devon/projects/living-lobby-halcyon.jpg"),
+        width: 1600,
+        height: 1000,
         alt: "Devon Archer creative technology portfolio",
       },
     ],
@@ -99,7 +98,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: [absoluteUrl("/devon/projects/vibecode-neon-code-repair-hero.png")],
+    images: [absoluteUrl("/devon/projects/living-lobby-halcyon.jpg")],
   },
 };
 
@@ -110,8 +109,8 @@ const projects = [
     status: "Working tool · Remotion",
     tags: "Creative automation, Remotion, React, TypeScript, Motion",
     summary:
-      "A working branded video concept that converts four spreadsheet offers into 12 hotel promos across three formats. I defined the creative system and directed AI-assisted implementation to demonstrate reliable multi-format production.",
-    facts: ["4 offers × 3 formats = 12 video outputs", "Consistent typography, layout and safe zones", "Creative direction and AI-assisted implementation"],
+      "I designed a template that turns a row in a hotel spreadsheet into a video. I directed the AI-assisted build and checked each layout against the space needed for captions and controls.",
+    facts: ["4 offers × 3 formats = 12 video outputs", "Vertical, square and widescreen renders"],
     tone: "night",
     image: "/devon/projects/promo-generator-grid.jpg",
     video: "/devon/projects/promo-generator-grid.mp4",
@@ -124,16 +123,16 @@ const projects = [
     status: "Live interactive concept",
     tags: "Interactive 3D, Blender, React Three Fiber, GSAP, Next.js",
     summary:
-      "A fictional luxury headphone launch combining Blender visuals, interactive product storytelling, scroll-driven 3D motion and a live product experience. I defined the design direction and guided AI-assisted React Three Fiber / GSAP implementation.",
-    facts: ["Concept, art direction and interaction design", "AI-assisted Three.js / GSAP implementation", "Live demo: exploded view and product colorways"],
+      "For this independent headphone concept, I designed a launch page where visitors can take the headphones apart by scrolling, then try different finishes.",
+    facts: ["Concept, art direction and interaction design", "AI-assisted Three.js / GSAP implementation", "Live 3D product configurator"],
     tone: "night",
     image: null,
     href: "https://aura-one-devon-gifs-projects.vercel.app",
   },
   {
     slug: "deal-rooms",
-    title: "Investor Decks & Deal Rooms",
-    status: "Client work · CR91 Park Plaza",
+    title: "CR91 Park Plaza",
+    status: "Client work · Investor materials",
     tags: "Investor storytelling, Dashboards, Decks, Web",
     summary:
       "For CR91 Park Plaza, I designed investor presentations, the project website and a private materials system. I directed AI-assisted implementation to bring real client documents, project updates and storytelling into one experience.",
@@ -141,18 +140,6 @@ const projects = [
     tone: "paper",
     image: "/devon/investor/cr91-live-investor-room.png",
     href: "/devon/investor-deal-rooms",
-  },
-  {
-    slug: "living-lobby",
-    title: "Living Lobby",
-    status: "In development · Part 1 built",
-    tags: "Real-time graphics, GPU simulation, live data, installation",
-    summary:
-      "An in-development generative hospitality installation. The current build animates particles using real time and weather data, including a wordmark sequence, with kiosk-oriented controls. Camera and guest interactions are planned, not yet shipped.",
-    facts: ["26K–124K GPU particles", "Live sun + weather inputs", "Director mode + kiosk hardening"],
-    tone: "night",
-    image: null,
-    href: "/devon/living-lobby",
   },
   {
     slug: "checkray",
@@ -200,13 +187,13 @@ const skills = [
   ["Motion + visual storytelling", "Kinetic typography, interface animation, promotional video, campaign motion and detailed art direction across Adobe tools and generative workflows."],
   ["Interactive experiences", "Blender visualization, interactive 3D and real-time experiences designed and implemented through AI-assisted Three.js, React and GSAP workflows."],
   ["AI-assisted product direction", "I define the behavior, states, requirements and quality bar; guide AI coding tools through implementation; review, test and iterate. I do not claim independent JavaScript programming fluency."],
-  ["Client creative production", "Hospitality, food and beverage, wellness and events creative. 2.7K+ assets and aggregate tracked campaign performance."],
+  ["Client creative production", "Hospitality, food and beverage, wellness and events creative."],
   ["Concept to delivery", "Visual concept, storyboarding, styleframes, prototypes, feedback, production and launch, keeping creative intent intact."],
 ] as const;
 
 const faq = [
   [
-    "How much code do you write yourself?",
+    "What do you own on a project?",
     "I direct and ship functioning applications using Claude Code and Codex for much of the implementation. My personal strengths are design, interaction decisions, requirements, reviewing behavior, troubleshooting with AI, and guiding releases. I cannot write substantial React or JavaScript unaided today, so I do not claim to be an independent frontend engineer.",
   ],
   [
@@ -239,8 +226,6 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
           <div className={styles.browserShot}>
             {project.slug === "aura-one" ? (
               <AuraLivePreview />
-            ) : project.slug === "living-lobby" ? (
-              <LivingLobbyPreview />
             ) : media.video && media.image ? (
               <ProjectVideo src={media.video} webm={media.videoWebm} poster={media.image} alt={media.videoAlt ?? media.title} objectPosition="center 40%" />
             ) : media.live && media.image ? (
@@ -301,83 +286,33 @@ export default function DevonPortfolioPage() {
       <PortfolioNav current="work" />
 
       <main className={styles.shell}>
-        <section className={styles.hero} id="top">
-          <HeroColorField className={styles.field} />
-          <div className={styles.heroMeta}>
-            <span className={styles.live}><span className={styles.liveDot} /><OpusClock /></span>
-            <span className={styles.coords}>40.3916° N, 111.8508° W<br />LEHI | UTAH | SLC METRO</span>
+        <section className={feature.heading} id="top">
+          <h1>Devon Archer</h1>
+          <div className={feature.role}>
+            <p>Creative technologist<span> &nbsp; / &nbsp; Motion &amp; interactive design</span></p>
+            <small>Lehi, Utah · Remote</small>
           </div>
-
-          <svg className={styles.constellation} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M8 18 L48 10 L83 28 L35 48 L75 68 L10 77" vectorEffect="non-scaling-stroke" />
-          </svg>
-          <ul className={styles.nodes} aria-label="Focus areas">
-            <li className={styles.n1}>AI creative systems</li>
-            <li className={styles.n2}>Interactive design</li>
-            <li className={styles.n3}>Generative media</li>
-            <li className={styles.n4}>Art direction</li>
-            <li className={styles.n5}>Motion</li>
-            <li className={styles.n6}>Hospitality creative</li>
-          </ul>
-
-          <div className={styles.heroTitle}>
-            <h1>Devon Archer</h1>
-            <p className={styles.role}>Creative Technologist · AI Creative Systems · Motion</p>
-          </div>
-
-          <div className={styles.heroFoot}>
-            <div className={styles.hireCard}>
-              <div className={styles.portrait}>
-                <Image
-                  src="/infuse/brand/devon-archer-portrait.png"
-                  alt="Devon Archer"
-                  fill
-                  priority
-                  sizes="120px"
-                />
+          <div id="work">
+            <article className={feature.feature} id="living-lobby">
+              <div className={feature.intro}>
+                <p className={feature.mark}>Featured prototype &nbsp; / &nbsp; 01</p>
+                <h2>Living Lobby</h2>
+                <p>I designed a hotel wordmark that forms out of thousands of particles. Change the weather to see how they respond. Choose the same scene again to stop.</p>
+                <Link className={feature.visit} href="/devon/living-lobby">Explore the prototype <ArrowUpRight size={18} /></Link>
               </div>
-              <div className={styles.hireCopy}>
-                <p className={styles.hireTitle}>Motion. Experiences.<br />Creative systems.</p>
-                <p className={styles.small}>One project or ongoing creative and digital production support.</p>
-                <Link className={styles.pill} href="/contact?service=project">Start a project <i><ArrowUpRight size={15} /></i></Link>
-                <Link className={styles.hireSecondary} href="/devon/investor-deal-rooms#decks">See investor decks ↗</Link>
-              </div>
-            </div>
-
-            <p className={styles.bio}>
-              I&apos;m Devon Archer, a <strong>creative technologist</strong> based in Lehi, Utah. I combine
-              <strong> motion, art direction, AI creative systems and interactive experiences</strong> for clients and independent work.
-              I lead the concept and guide AI-assisted implementation, reviewing and refining the finished experience.
-            </p>
-
-            <a className={styles.scroll} href="#work" aria-label="Scroll to work"><ArrowDown size={16} /></a>
+              <LobbyDemo />
+            </article>
           </div>
         </section>
 
-        <ClientBrands />
-
-
-        <section className={styles.panel} id="work">
-          <div className={styles.sectionHead}>
-            <p className={styles.eyebrow}><b /> Selected work</p>
-            <h2><span>Creative technology.</span> Made real.</h2>
-            <p className={styles.lede}>
-              Start with creative automation, interactive 3D product storytelling and real client systems.
-              Each project distinguishes creative direction from AI-assisted implementation.
-            </p>
-          </div>
-        </section>
-
-        {projects.map((project) => <ProjectCard key={project.slug} project={project} />)}
+        {projects.slice(0, 4).map(project => <ProjectCard key={project.slug} project={project} />)}
 
         <section className={styles.studio}>
           <div className={styles.studioCopy}>
             <p className={styles.eyebrow}><b /> Studio practice</p>
             <h3>Archer Design</h3>
             <p>
-              My studio for hotels, restaurants, spas, startups, and investor projects.
-              Campaign systems, social creative, motion, web experiences, and visual storytelling
-              delivered for real teams with real deadlines.
+              I run a design studio for hospitality teams. I turn a room photo, a new menu or an event brief into ready-to-publish graphics and motion.
             </p>
             <p className={styles.capabilities}>
               {["Campaigns", "Motion", "Hospitality", "Product", "Investor Storytelling", "AI Creative"].map((c) => (
@@ -385,16 +320,16 @@ export default function DevonPortfolioPage() {
               ))}
             </p>
             <div className={styles.stats}>
-              <div><strong>18.6M+</strong><span>impressions</span></div>
-              <div><strong>4.9M+</strong><span>reach</span></div>
-              <div><strong>612K+</strong><span>engagements</span></div>
-              <div><strong>2.7K+</strong><span>creative pieces</span></div>
+              <div><strong>9.29M</strong><span>impressions</span></div>
+              <div><strong>4.77M</strong><span>reach</span></div>
+              <div><strong>640.65K</strong><span>engagements</span></div>
+              <div><strong>~3K</strong><span>published posts</span></div>
             </div>
             <Link className={styles.pill} href="/devon/social-performance" style={{marginTop:18}}>
-              View verified ContentStudio performance <i><ArrowUpRight size={15} /></i>
+              See the ContentStudio report <i><ArrowUpRight size={15} /></i>
             </Link>
             <p className={styles.metricNote}>
-              Aggregate tracked campaign results through October 2026. Creative performance only; no booking attribution implied.
+              One ContentStudio workspace across Facebook and Instagram, January 2021 through November 2, 2026. Social performance only.
             </p>
             <Link className={styles.studioLink} href="/devon/hospitality">
               View hospitality work <span aria-hidden="true">↗</span>
@@ -405,11 +340,13 @@ export default function DevonPortfolioPage() {
           </div>
         </section>
 
+        <ClientBrands />
         <nav className={styles.panel} aria-label="More builds">
           <div className={styles.sectionHead}>
-            <p className={styles.eyebrow}><b /> More builds</p>
-            <h2><span>More systems,</span> more proof.</h2>
-            <ul className={styles.facts}>
+            <h2 style={{fontSize:"clamp(32px, 4vw, 58px)"}}>More work</h2>
+            
+            <ul className={feature.archive}>
+              {projects.slice(4).map(project => <li key={project.slug} id={project.slug}><a href={project.href}>{project.title} ↗</a></li>)}
               <li><a href="https://sfc-evaluator-workbench.vercel.app/en/dashboard" target="_blank" rel="noreferrer">Evaluator Workbench ↗</a></li>
               <li><Link href="/devon/auto">Auto Creative OS ↗</Link></li>
               <li><Link href="/hotel-creative-scorecard">Hotel Creative Scorecard ↗</Link></li>
@@ -423,7 +360,7 @@ export default function DevonPortfolioPage() {
         <section className={styles.aiPanel} id="ask-ai">
           <div className={styles.aiIntro}>
             <p className={styles.eyebrow}><b /> Ask my portfolio</p>
-            <h2><span>Skip the generic bio.</span> Ask what I can actually do.</h2>
+            <h2>Ask about <span>my work.</span></h2>
             <p className={styles.lede}>
               Devon AI is grounded in the professional work on this portfolio. Ask about role fit,
               technical depth, projects, process, or what I would own on a team.
@@ -492,14 +429,14 @@ export default function DevonPortfolioPage() {
         <section className={styles.contact} id="contact">
           <div className={styles.panel + " " + styles.contactMain}>
             <p className={styles.eyebrow}><b /> Work with me</p>
-            <h2>Let&apos;s make your next project clear.</h2>
-            <Link className={styles.pill} href="/contact">Start a conversation <i><ArrowUpRight size={15} /></i></Link>
+            <h2>Have a role in mind?</h2>
+            <a className={styles.pill} data-direct-email href="mailto:heydevon@gmail.com">heydevon@gmail.com <i><ArrowUpRight size={15} /></i></a>
           </div>
           <div className={styles.links}>
             <a className={styles.linkTile} href="https://github.com/devon-gif" target="_blank" rel="noreferrer"><span>GitHub</span><ArrowUpRight /></a>
-            <a className={styles.linkTile} href="/devon/resume.pdf" target="_blank" rel="noreferrer"><span>Resume (PDF)</span><ArrowUpRight /></a>
+            <a className={styles.linkTile} href="/devon/resume.pdf" target="_blank" rel="noreferrer"><span>Résumé (PDF)</span><ArrowUpRight /></a>
             <a className={styles.linkTile} href="https://www.linkedin.com/in/devonarcher" target="_blank" rel="noreferrer"><span>LinkedIn</span><ArrowUpRight /></a>
-            <Link className={styles.linkTile} href="/contact"><span>Contact</span><ArrowUpRight /></Link>
+            <Link className={styles.linkTile} href="/contact?service=project"><span>Start a project</span><ArrowUpRight /></Link>
             <Link className={styles.linkTile} href="/"><span>Archer Design</span><ArrowUpRight /></Link>
           </div>
         </section>

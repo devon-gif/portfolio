@@ -5,11 +5,14 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const contactSchema = z.object({
-  firstName: z.string().trim().min(1, "First name is required."),
-  lastName: z.string().trim().min(1, "Last name is required."),
-  company: z.string().trim().min(1, "Company is required."),
+  firstName: z.string().trim().min(1, "Name is required.").max(160),
+  lastName: z.string().trim().max(160).default(""),
+  company: z.string().trim().max(320).default(""),
+  hospitality: z.boolean().default(false),
   email: z.string().trim().email("Enter a valid email address."),
   message: z.string().trim().min(10, "Please add a short message."),
+}).refine(data => data.hospitality || Boolean(data.company && data.lastName), {
+  message: "Please add a last name and company or project.",
 });
 
 export async function POST(req: Request) {
@@ -29,12 +32,14 @@ export async function POST(req: Request) {
   }
 
   const { firstName, lastName, company, email, message } = parsed.data;
-  const subject = `Archer Design contact form: Project inquiry from ${company}`;
+  const topic = parsed.data.hospitality ? "Property inquiry" : "Project inquiry";
+  const sender = (company || firstName).replace(/[\r\n]+/g, " ");
+  const subject = `Archer Design contact form: ${topic} from ${sender}`;
   const text = [
     `New contact form submission from the Archer Design website.`,
     "",
-    `Name: ${firstName} ${lastName}`,
-    `Company: ${company}`,
+    `Name: ${firstName} ${lastName}`.trim(),
+    `Company: ${company || "Not provided"}`,
     `Email: ${email}`,
     "",
     "Message:",
@@ -48,9 +53,9 @@ export async function POST(req: Request) {
       text,
       replyTo: email,
     });
-  } catch (error) {
+  } catch {
     return Response.json(
-      { ok: false, error: error instanceof Error ? error.message : "Failed to send email." },
+      { ok: false, error: "Your message could not be delivered. Please try again or email hello@archerdesign.shop." },
       { status: 500 }
     );
   }

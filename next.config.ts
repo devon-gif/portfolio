@@ -15,9 +15,7 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return {
-      // Keep the established Archer homepage design at `/`. The home-upgraded
-      // route builds on legacy-home so the approved pricing/content stays
-      // intact while the live work carousels show more motion and graphics.
+      // The public studio home is served directly by app/page.tsx.
       beforeFiles: [
         {
           source: "/dovetail",
@@ -42,10 +40,6 @@ const nextConfig: NextConfig = {
         {
           source: "/revenue-activation/confirmed",
           destination: "/revenue-activation/confirmed/index.html",
-        },
-        {
-          source: "/",
-          destination: "/home-upgraded",
         },
       ],
       afterFiles: [],
