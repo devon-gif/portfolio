@@ -53,3 +53,9 @@
  .controls button[aria-pressed=true] svg { display:block }
  .mark { font-size:11px }
 }
+.fallback,.fallback canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.fallback::before { content:""; position:absolute; inset:0; background:#311b0b url("/devon/projects/living-lobby-halcyon.jpg") center / cover no-repeat }
+.fallback[data-weather=snow]::before { filter:hue-rotate(183deg) saturate(.52) brightness(1.2) }
+.fallback[data-weather=rain]::before { filter:hue-rotate(178deg) saturate(.36) brightness(.83) }
+.fallback[data-weather=night]::before { filter:hue-rotate(211deg) brightness(.7) contrast(1.18) }
+.fallback span { position:absolute; top:14px; left:14px; border-radius:35px; background:#110f0ceb; color:white; font:550 12px/1.2 var(--font-geist-sans),sans-serif; padding:9px 13px }

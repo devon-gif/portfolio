@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import WeatherFallback from "./WeatherFallback";
 import styles from "./LivingLobbyPreview.module.css";
 
 /** The real Living Lobby build, served as static files from /public. */
@@ -27,6 +28,7 @@ type Props = {
 export default function LivingLobbyPreview({ params = "", showOpen = true }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
+  const [fallback, setFallback] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
@@ -65,7 +67,7 @@ export default function LivingLobbyPreview({ params = "", showOpen = true }: Pro
         sizes="(min-width: 1000px) 62vw, 94vw"
         data-hidden={loaded ? "true" : undefined}
       />
-      {mounted ? (
+      {fallback ? <WeatherFallback scene={params} /> : mounted ? (
         <iframe
           ref={frameRef}
           className={styles.frame}
@@ -74,11 +76,14 @@ export default function LivingLobbyPreview({ params = "", showOpen = true }: Pro
           allow="fullscreen"
           tabIndex={-1}
           data-loaded={loaded ? "true" : undefined}
-          onLoad={() => setLoaded(true)}
+          onLoad={event => {
+            if (event.currentTarget.contentDocument?.body.innerText.includes("needs WebGL")) setFallback(true);
+            else setLoaded(true);
+          }}
         />
       ) : null}
 
-      <div className={styles.chrome} aria-hidden={!loaded}>
+      {loaded && <div className={styles.chrome}>
         <span className={styles.tag}>
           <span className={styles.dot} />
           {loaded ? "Live build · move your cursor" : "Loading live build"}
@@ -88,7 +93,7 @@ export default function LivingLobbyPreview({ params = "", showOpen = true }: Pro
             Open project <ArrowUpRight size={13} aria-hidden="true" />
           </Link>
         ) : null}
-      </div>
+      </div>}
     </div>
   );
 }
