@@ -1,4 +1,4 @@
-import { Fraunces } from "next/font/google";
+import localFont from "next/font/local";
 
 /**
  * Shared display serif for the light "Archer Studio" marketing system.
@@ -6,8 +6,9 @@ import { Fraunces } from "next/font/google";
  * theme in globals.css. Import { fraunces } and apply fraunces.variable on the
  * page root so every marketing page renders identical typography.
  */
-export const fraunces = Fraunces({
+export const fraunces = localFont({
   variable: "--font-luxury-serif",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  src: "./fonts/Fraunces.woff2",
+  weight: "100 900",
+  display: "swap",
 });
