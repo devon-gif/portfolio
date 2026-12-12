@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/marketing/JsonLd";
 import { CampaignPreview } from "@/components/marketing/CampaignPreview";
 import { StudioMenu } from "@/components/marketing/StudioMenu";
 import { CREATIVE_PLANS } from "@/lib/creative-pricing";
-import { CALENDLY_URL, serviceJsonLd } from "@/lib/seo";
+import { CALENDLY_URL, serviceJsonLd, absoluteUrl } from "@/lib/seo";
 import s from "./studio-home.module.css";
 
 const display = Cormorant_Garamond({
@@ -64,7 +64,14 @@ const pilot = CREATIVE_PLANS.find(p => p.kind === "pilot")!;
 export default function StudioHome() {
   return (
     <div className={display.variable + " " + s.site} id="top">
-      <JsonLd data={serviceJsonLd({name: title, description, path: "/", serviceType: "Hospitality design and motion"})} />
+      <JsonLd data={{
+        ...serviceJsonLd({name: title, description, path: "/", serviceType: "Hospitality design and motion"}),
+        offers: [monthly, pilot].map(plan => ({
+          "@type": "Offer", name: plan.name, priceCurrency: "USD",
+          price: plan.price.replace(/[^0-9.]/g, ""), url: absoluteUrl("/packages#pricing"),
+          description: plan.features[0],
+        })),
+      }} />
       <header className={s.header}>
         <div className={s.wrap}>
           <a href="#top" aria-label="Archer Design home" className={s.brand}>Archer <i>Design</i></a>
@@ -98,7 +105,7 @@ export default function StudioHome() {
 
         <section className={s.wrap + " " + s.section} id="work">
           <div className={s.row}>
-            <div><p className={s.label}>Client campaigns</p><h2>On the <i>property.</i></h2></div>
+            <div><p className={s.label}>Client campaigns</p><h2>Work for <i>real properties.</i></h2></div>
             <a className={s.under} href="/devon/motion">Browse the motion &amp; design library ↗</a>
           </div>
           <div className={s.cases}>
@@ -115,7 +122,7 @@ export default function StudioHome() {
           </div>
           <aside className={s.result}>
             <p><strong>480,800</strong> impressions</p>
-            <div><h3>Breakfast at Eliza</h3><p>Eliza’s Halloween Breakfast post reached 193,700 people and recorded 22,700 engagements. Facebook · October 4, 2025.</p>
+            <div><h3>Breakfast at Eliza</h3><p>The October 4, 2025 Halloween Breakfast post reached 193,700 people and recorded 22,700 engagements on Facebook.</p>
             <a href="/devon/social-performance" className={s.under}>See the ContentStudio report ↗</a></div>
           </aside>
         </section>

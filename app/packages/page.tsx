@@ -199,7 +199,7 @@ export default function PackagesPage() {
           <div className="st-panel mt-8 p-8">
             <h3 className="font-serif text-[22px] text-[var(--st-ink)]">How pricing works</h3>
             <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-[var(--st-ink-soft)]">
-              Fixed-scope projects receive a separate quote with deliverables, timing and revisions agreed in advance. Monthly plans reserve creative capacity across an agreed workload. These are the same plans shown on the homepage. Larger website builds, custom dashboards, investor rooms and integrations are scoped separately.
+              Fixed-scope projects receive a separate quote with deliverables, timing and revisions agreed in advance. Monthly plans reserve creative capacity across an agreed workload. Larger website builds, custom dashboards, investor rooms and integrations are scoped separately.
             </p>
           </div>
         </section>

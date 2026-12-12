@@ -186,7 +186,7 @@ const skills = [
   ["AI creative production systems", "Repeatable image and video workflows, branded variations, visual consistency, editing and quality review for multi-format campaigns."],
   ["Motion + visual storytelling", "Kinetic typography, interface animation, promotional video, campaign motion and detailed art direction across Adobe tools and generative workflows."],
   ["Interactive experiences", "Blender visualization, interactive 3D and real-time experiences designed and implemented through AI-assisted Three.js, React and GSAP workflows."],
-  ["AI-assisted product direction", "I define the behavior, states, requirements and quality bar; guide AI coding tools through implementation; review, test and iterate. I do not claim independent JavaScript programming fluency."],
+  ["AI-assisted product direction", "I plan the interaction, guide AI-assisted implementation, then test the result against the brief."],
   ["Client creative production", "Hospitality, food and beverage, wellness and events creative."],
   ["Concept to delivery", "Visual concept, storyboarding, styleframes, prototypes, feedback, production and launch, keeping creative intent intact."],
 ] as const;
@@ -194,11 +194,11 @@ const skills = [
 const faq = [
   [
     "What do you own on a project?",
-    "I direct and ship functioning applications using Claude Code and Codex for much of the implementation. My personal strengths are design, interaction decisions, requirements, reviewing behavior, troubleshooting with AI, and guiding releases. I cannot write substantial React or JavaScript unaided today, so I do not claim to be an independent frontend engineer.",
+    "I own the concept, visual direction, interaction design, testing and release decisions. I use Claude Code and Codex for substantial React and JavaScript implementation. My strongest fit is a design-led team that values working prototypes.",
   ],
   [
     "How do you use AI in your work?",
-    "Use AI for ambiguity. Use deterministic systems for guarantees. Keep a human where judgment matters. The interface should make evidence, uncertainty, state, and control understandable instead of treating the model like an oracle.",
+    "On the Hotel Promo Generator, I directed the AI-assisted build. The template handles repeatable layout work. I review the typography, motion and safe areas in each format.",
   ],
   [
     "Where does hospitality fit into a Creative Technologist role?",
@@ -206,7 +206,7 @@ const faq = [
   ],
   [
     "What kind of role fits best?",
-    "AI Creative Technologist, AI Creative Producer, Motion Designer, Interactive Experience Designer or Digital Designer roles emphasizing creative systems and AI-assisted delivery. Coding-heavy engineering positions are not my strongest match today.",
+    "Creative technologist, motion designer or interactive experience designer roles where I can take an idea from an early visual study to a working experience.",
   ],
 ] as const;
 
@@ -297,7 +297,7 @@ export default function DevonPortfolioPage() {
               <div className={feature.intro}>
                 <p className={feature.mark}>Featured prototype &nbsp; / &nbsp; 01</p>
                 <h2>Living Lobby</h2>
-                <p>I designed a hotel wordmark that forms out of thousands of particles. Change the weather to see how they respond. Choose the same scene again to stop.</p>
+                <p>I designed a hotel wordmark shaped by the sun and local weather. Pick a scene to move the particles. Select it again to stop.</p>
                 <Link className={feature.visit} href="/devon/living-lobby">Explore the prototype <ArrowUpRight size={18} /></Link>
               </div>
               <LobbyDemo />

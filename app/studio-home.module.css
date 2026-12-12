@@ -41,17 +41,22 @@
 .preview figcaption { color:var(--brass); font-size:13px; margin-top:7px; gap:5px 12px }
 .preview button { color:var(--ink); font-size:14px; gap:7px; min-height:44px }
 .preview button svg { fill:currentColor }
-.clients { background:#2d2923; color:#fffaf1 }
+.clients { background:#eae4d8; color:var(--ink) }
 .clients .wrap { display:grid; grid-template-columns:1.65fr repeat(4,1fr); gap:6%; align-items:center; padding-block:36px }
-.clients .label,.month .label { color:#e4c99e }
+.month .label { color:#e4c99e }
 .clients .wrap div { position:relative; height:62px }
-.clients img { object-fit:contain; filter:brightness(0) invert(1); opacity:.91 }
+.clients img { object-fit:contain; filter:grayscale(1) contrast(1.1); mix-blend-mode:multiply }
+.clients .wrap div:nth-of-type(2) img,.clients .wrap div:nth-of-type(3) img { filter:brightness(.21) }
 .section { padding-block:clamp(66px,7.7vw,120px) }
 .row { align-items:flex-end; margin-bottom:42px }
 .site h2 { margin-top:14px; font-size:clamp(44px,5vw,78px); text-wrap:balance }
 .cases,.plans { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,3vw,46px) }
-.art { display:block; position:relative; aspect-ratio:4/5; background:#e9e3d8; overflow:hidden; margin-bottom:26px }
-.art img { object-fit:contain; transition:transform .6s ease; padding:4% }
+.art { display:block; position:relative; aspect-ratio:1; background:#e9e3d8; overflow:hidden; margin-bottom:26px }
+.art img { object-fit:cover; object-position:center 60%; transition:transform .6s ease }
+/* Frame the artwork within the original Facebook exports. The links open the full originals. */
+.cases article:nth-child(2) .art { background:#fff; }
+.cases article:nth-child(2) .art img { height:80%!important; top:10%!important; object-position:center 33% }
+.cases article:last-child .art img { object-position:center 53% }
 .art:hover img { transform:scale(1.04) }
 .art span { position:absolute; right:14px; bottom:14px; background:#fffaf4; padding:12px; border-radius:50%; color:var(--ink); box-shadow:0 2px 9px #2d282225 }
 .site h3 { font-size:clamp(31px,2.55vw,40px); margin:13px 0 }

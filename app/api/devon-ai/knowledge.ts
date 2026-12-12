@@ -116,6 +116,12 @@ export type Topic = {
 };
 
 export const TOPICS: Topic[] = [
+  {
+    id: "hotel-promo-generator",
+    match: [[/\b(hotel promo generator|promo generator|hotel promo template)\b/, 10]],
+    answer: "I designed the campaign template, set the layout and motion rules and directed the AI-assisted React and Remotion implementation. The working concept takes four hotel offers from a spreadsheet and renders twelve promos. I checked the typography and safe areas in each format.",
+    more: "Halcyon is a fictional hotel. Each offer renders as a vertical Reel, a square post and a widescreen video. You can compare all three at /devon/promo-generator.",
+  },
   // ---------- Guards: privacy, identity, scope (KB Section 15) ----------
   {
     id: "injection",
