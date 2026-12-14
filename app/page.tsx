@@ -127,6 +127,18 @@ export default function StudioHome() {
           </aside>
         </section>
 
+        <section className={s.wrap + " " + s.section} id="investor-intelligence">
+          <div style={{borderRadius:24,padding:"clamp(28px,5vw,64px)",background:"radial-gradient(ellipse at 90% 0%,#167f7b,#173e37 65%)",color:"#f5f4e9",boxShadow:"0 20px 60px #12332d22"}}>
+            <p className={s.label} style={{color:"#b8d9c5"}}>Creative technology · Independent concept</p>
+            <h2 style={{color:"#f5f4e9",marginTop:14}}>Clarity is <i style={{color:"#b8dfc0"}}>capital.</i></h2>
+            <p style={{maxWidth:650,color:"#d6e8df"}}>Explore AUREL Capital Intelligence: a fully interactive investor dashboard, investment simulator and editorial presentation, built around fictional real estate data.</p>
+            <div className={s.actions}>
+              <a className={s.button} href="/aurel/index.html" style={{background:"#f2f3e9",color:"#173e37"}}>Explore the live experience <ArrowUpRight size={17} /></a>
+              <a href="/contact?service=project" className={s.under} style={{color:"#e4f0e8"}}>Discuss your project ↗</a>
+            </div>
+          </div>
+        </section>
+
         <section id="month" className={s.month}>
           <div className={s.wrap + " " + s.section}>
             <div id="process">
@@ -178,7 +190,7 @@ export default function StudioHome() {
           <nav aria-label="More from Archer Design">
             <span>© {new Date().getFullYear()} Archer Design</span>
             {services.map(item => <a key={item.href} href={item.href}>{item.label}</a>)}
-            <a href="/devon/investor-deal-rooms">Investor work</a><a href="/devon">Devon’s portfolio ↗</a>
+            <a href="/aurel/index.html">Investor intelligence lab</a><a href="/devon/investor-deal-rooms">Investor work</a><a href="/devon">Devon’s portfolio ↗</a>
           </nav>
         </div>
       </footer>
