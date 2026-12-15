@@ -10,12 +10,17 @@ import sub from "../subpage.module.css";
  * Links mirror the homepage nav; project pages highlight Work.
  */
 
-export type NavKey = "work" | "investor" | "hospitality" | "illustration" | "ai" | "skills" | "about";
 const LINKS = [
-  {key: "work", label: "Work", href: "/devon#work"},
-  {key: "about", label: "About", href: "/devon#about"},
-  {key: "resume", label: "Résumé", href: "/devon/resume.pdf"},
-];
+  { href: "/devon#work", label: "Work", key: "work" },
+  { href: "/devon/investor-deal-rooms#decks", label: "Investor decks", key: "investor" },
+  { href: "/devon/hospitality", label: "Hospitality", key: "hospitality" },
+  { href: "/devon/illustration", label: "Illustration", key: "illustration" },
+  { href: "/devon#ask-ai", label: "AI", key: "ai" },
+  { href: "/devon#skills", label: "Skills", key: "skills" },
+  { href: "/devon#about", label: "About", key: "about" },
+] as const;
+
+export type NavKey = (typeof LINKS)[number]["key"];
 
 export function PortfolioNav({ current }: { current: NavKey }) {
   return (
@@ -31,9 +36,9 @@ export function PortfolioNav({ current }: { current: NavKey }) {
         ))}
       </nav>
       <PortfolioMobileNav links={LINKS} current={current} />
-      <a className={opus.cta} data-direct-email href="mailto:heydevon@gmail.com">
-        Email Devon <i aria-hidden="true">↗</i>
-      </a>
+      <Link className={opus.cta} href="/contact?service=project">
+        Start a project <i aria-hidden="true">↗</i>
+      </Link>
     </header>
   );
 }

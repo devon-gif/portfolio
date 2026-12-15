@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { HeroColorField } from "./components/HeroColorField";
+import OpusClock from "./components/OpusClock";
 import { absoluteUrl } from "@/lib/seo";
 import DevonAIClone from "./components/DevonAIClone";
 import AuraLivePreview from "./components/AuraLivePreview";
@@ -286,24 +288,82 @@ export default function DevonPortfolioPage() {
       <PortfolioNav current="work" />
 
       <main className={styles.shell}>
-        <section className={feature.heading} id="top">
-          <h1>Devon Archer</h1>
-          <div className={feature.role}>
-            <p>Creative technologist<span> &nbsp; / &nbsp; Motion &amp; interactive design</span></p>
-            <small>Lehi, Utah · Remote</small>
+        <section className={styles.hero} id="top">
+          <HeroColorField className={styles.field} />
+          <div className={styles.heroMeta}>
+            <span className={styles.live}><span className={styles.liveDot} /><OpusClock /></span>
+            <span className={styles.coords}>40.3916° N, 111.8508° W<br />LEHI | UTAH | SLC METRO</span>
           </div>
-          <div id="work">
-            <article className={feature.feature} id="living-lobby">
-              <div className={feature.intro}>
-                <p className={feature.mark}>Featured prototype &nbsp; / &nbsp; 01</p>
-                <h2>Living Lobby</h2>
-                <p>I designed a hotel wordmark shaped by the sun and local weather. Pick a scene to move the particles. Select it again to stop.</p>
-                <Link className={feature.visit} href="/devon/living-lobby">Explore the prototype <ArrowUpRight size={18} /></Link>
+
+          <svg className={styles.constellation} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M8 18 L48 10 L83 28 L35 48 L75 68 L10 77" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <ul className={styles.nodes} aria-label="Focus areas">
+            <li className={styles.n1}>AI creative systems</li>
+            <li className={styles.n2}>Interactive design</li>
+            <li className={styles.n3}>Generative media</li>
+            <li className={styles.n4}>Art direction</li>
+            <li className={styles.n5}>Motion</li>
+            <li className={styles.n6}>Hospitality creative</li>
+          </ul>
+
+          <div className={styles.heroTitle}>
+            <h1>Devon Archer</h1>
+            <p className={styles.role}>Creative Technologist · AI Creative Systems · Motion</p>
+          </div>
+
+          <div className={styles.heroFoot}>
+            <div className={styles.hireCard}>
+              <div className={styles.portrait}>
+                <Image
+                  src="/infuse/brand/devon-archer-portrait.png"
+                  alt="Devon Archer"
+                  fill
+                  priority
+                  sizes="120px"
+                />
               </div>
-              <LobbyDemo />
-            </article>
+              <div className={styles.hireCopy}>
+                <p className={styles.hireTitle}>Motion. Experiences.<br />Creative systems.</p>
+                <p className={styles.small}>One project or ongoing creative and digital production support.</p>
+                <Link className={styles.pill} href="/contact?service=project">Start a project <i><ArrowUpRight size={15} /></i></Link>
+                <Link className={styles.hireSecondary} href="/devon/investor-deal-rooms#decks">See investor decks ↗</Link>
+              </div>
+            </div>
+
+            <p className={styles.bio}>
+              I&apos;m Devon Archer, a <strong>creative technologist</strong> based in Lehi, Utah. I combine
+              <strong> motion, art direction, AI creative systems and interactive experiences</strong> for clients and independent work.
+              I lead the concept and guide AI-assisted implementation, reviewing and refining the finished experience.
+            </p>
+
+            <a className={styles.scroll} href="#work" aria-label="Scroll to work"><ArrowDown size={16} /></a>
           </div>
         </section>
+
+        <ClientBrands />
+
+
+        <section className={styles.panel} id="work">
+          <div className={styles.sectionHead}>
+            <p className={styles.eyebrow}><b /> Selected work</p>
+            <h2><span>Creative technology.</span> Made real.</h2>
+            <p className={styles.lede}>
+              Start with creative automation, interactive 3D product storytelling and real client systems.
+              Each project distinguishes creative direction from AI-assisted implementation.
+            </p>
+          </div>
+        </section>
+
+        <article className={feature.feature} id="living-lobby">
+          <div className={feature.intro}>
+            <p className={feature.mark}>Featured prototype &nbsp; / &nbsp; 01</p>
+            <h2>Living Lobby</h2>
+            <p>I designed a hotel wordmark shaped by the sun and local weather. Pick a scene to move the particles. Select it again to stop.</p>
+            <Link className={feature.visit} href="/devon/living-lobby">Explore the prototype <ArrowUpRight size={18} /></Link>
+          </div>
+          <LobbyDemo />
+        </article>
 
         <section className={feature.feature} id="aurel-capital-intelligence">
           <div className={feature.intro}>
@@ -322,7 +382,7 @@ export default function DevonPortfolioPage() {
           </a>
         </section>
 
-        {projects.slice(0, 4).map(project => <ProjectCard key={project.slug} project={project} />)}
+        {projects.map(project => <ProjectCard key={project.slug} project={project} />)}
 
         <section className={styles.studio}>
           <div className={styles.studioCopy}>
@@ -357,13 +417,11 @@ export default function DevonPortfolioPage() {
           </div>
         </section>
 
-        <ClientBrands />
         <nav className={styles.panel} aria-label="More builds">
           <div className={styles.sectionHead}>
-            <h2 style={{fontSize:"clamp(32px, 4vw, 58px)"}}>More work</h2>
-            
-            <ul className={feature.archive}>
-              {projects.slice(4).map(project => <li key={project.slug} id={project.slug}><a href={project.href}>{project.title} ↗</a></li>)}
+            <p className={styles.eyebrow}><b /> More builds</p>
+            <h2><span>More systems,</span> more proof.</h2>
+            <ul className={styles.facts}>
               <li><a href="https://sfc-evaluator-workbench.vercel.app/en/dashboard" target="_blank" rel="noreferrer">Evaluator Workbench ↗</a></li>
               <li><Link href="/devon/auto">Auto Creative OS ↗</Link></li>
               <li><Link href="/hotel-creative-scorecard">Hotel Creative Scorecard ↗</Link></li>
@@ -377,7 +435,7 @@ export default function DevonPortfolioPage() {
         <section className={styles.aiPanel} id="ask-ai">
           <div className={styles.aiIntro}>
             <p className={styles.eyebrow}><b /> Ask my portfolio</p>
-            <h2>Ask about <span>my work.</span></h2>
+            <h2><span>Skip the generic bio.</span> Ask what I can actually do.</h2>
             <p className={styles.lede}>
               Devon AI is grounded in the professional work on this portfolio. Ask about role fit,
               technical depth, projects, process, or what I would own on a team.
