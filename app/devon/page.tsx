@@ -365,22 +365,6 @@ export default function DevonPortfolioPage() {
           <LobbyDemo />
         </article>
 
-        <section className={feature.feature} id="aurel-capital-intelligence">
-          <div className={feature.intro}>
-            <p className={feature.mark}>Featured concept &nbsp; / &nbsp; 02</p>
-            <h2>AUREL Capital Intelligence</h2>
-            <p>Three connected experiences for investor communications: an interactive asset dashboard, an adjustable financial simulator and a 15-slide editorial deck. Built around fictional data.</p>
-            <Link className={feature.visit} href="/aurel/index.html">Explore the live experience <ArrowUpRight size={18} /></Link>
-          </div>
-          <a href="/aurel/index.html" aria-label="Explore AUREL Capital Intelligence" style={{display:"flex",minHeight:260,flexDirection:"column",justifyContent:"center",padding:"clamp(26px,5vw,65px)",borderRadius:22,background:"radial-gradient(ellipse at 85% 15%,#219c97,#164f49 50%,#172e29 90%)",color:"#eff6ec",overflow:"hidden"}}>
-            <span style={{fontSize:11,letterSpacing:".24em",textTransform:"uppercase",color:"#c9e4d3"}}>AUREL / CAPITAL</span>
-            <strong style={{fontFamily:"Georgia,serif",fontWeight:400,fontSize:"clamp(40px,6vw,80px)",lineHeight:1.02,letterSpacing:"-.045em",margin:"20px 0"}}>Clarity is <i style={{color:"#b9e2c1"}}>capital.</i></strong>
-            <div style={{display:"flex",flexWrap:"wrap",gap:10}}>
-              {["$24M asset value","Interactive dashboard","Scenario modeling"].map(label=><span key={label} style={{border:"1px solid #ffffff40",padding:"7px 12px",fontSize:11,borderRadius:99}}>{label}</span>)}
-            </div>
-            <span style={{fontSize:12,marginTop:20,color:"#d5e9db"}}>Fictional portfolio · Live interactive prototype ↗</span>
-          </a>
-        </section>
 
         {projects.map(project => <ProjectCard key={project.slug} project={project} />)}
 
