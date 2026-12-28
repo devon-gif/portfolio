@@ -115,7 +115,7 @@
 .year > span:first-child, .digit span:last-child { color: transparent; background: linear-gradient(170deg, #fbeed2, var(--gold) 55%, #7f6a45); background-clip: text; -webkit-background-clip: text; padding: 0.1em 0.06em 0.1em 0; margin-right: -0.06em; }
 .digit { position: relative; display: inline-block; }
 .digit span:last-child { display: inline-block; margin-block: -0.1em; }
-.digit span:first-child { position: absolute; left: 0; top: 0; color: rgba(245, 238, 224, 0.32); clip-path: inset(-20% -10% -20% 100%); }
+.digit span:first-child { position: absolute; left: 0; top: 0; color: rgba(245, 238, 224, 0.32); opacity: 0; }
 .digit::after { content: ""; position: absolute; top: -6%; bottom: -6%; left: 0; width: 3px; background: var(--gold); box-shadow: 0 0 26px 4px rgba(228, 196, 138, 0.6); opacity: 0; }
 .yearHead p:not(.year) { max-width: 36em; margin-top: 20px; color: var(--soft); }
 
