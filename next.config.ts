@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
     return {
       // The public studio home is served directly by app/page.tsx.
       beforeFiles: [
+        { source: "/", destination: "/home-upgraded" },
         {
           source: "/dovetail",
           destination: "/dovetail/index.html",
