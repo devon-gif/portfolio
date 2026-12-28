@@ -4,7 +4,7 @@
 /** Midnight ending January 3, 2027 in Honolulu, so the last US time zone gets the full day. */
 export const SALE_ENDS_AT = Date.UTC(2027, 0, 4, 10, 0, 0);
 export const SALE_END_LABEL = "January 3, 2027";
-export const SALE_INBOX = "hello@archerdesign.shop";
+export const SALE_INBOX = "heydevon@gmail.com";
 
 export function isSaleLive(now: number = Date.now()): boolean {
   return now < SALE_ENDS_AT;
