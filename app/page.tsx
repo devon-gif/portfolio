@@ -83,6 +83,7 @@ export default function StudioHome() {
         </div>
       </header>
       <main>
+        <a href="/flash-sale" style={{display:'block',background:'#d5f49a',color:'#111715',padding:'14px 20px',textAlign:'center',fontWeight:600}}>New Year creative flash sale · Design from $49 · Homepage concepts $99 →</a>
         <section className={s.wrap + " " + s.hero}>
           <div>
             <p className={s.label}>Hospitality design studio</p>
