@@ -28,6 +28,7 @@ const PUBLIC_ROUTES = [
   "/spa-salon-creative-support",
   "/hotel-creative-without-adding-headcount",
   "/promo-rescue",
+  "/flash-sale",
   // Infuse Hospitality × Archer Design personalized marketing proposal —
   // direct-link sales page that must render full-bleed without CRM auth.
   "/infuse",
