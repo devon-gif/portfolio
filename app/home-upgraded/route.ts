@@ -1,7 +1,10 @@
 import { GET as getLegacyHome } from "../legacy-home/route";
+import { isSaleLive } from "@/lib/flash-sale";
 import { TCRM_BLOB_MOTION } from "../tcrm/tcrm-motion-blob-manifest";
 
 export const dynamic = "force-static";
+// Rebuilt hourly so the sale strip removes itself when the sale ends.
+export const revalidate = 3600;
 
 const IMAGE_END_ANCHOR = `
  <article class="work-slide is-portrait" data-slide="11">
@@ -51,6 +54,18 @@ const EXTRA_IMAGE_SLIDES = `
  <img src="/work-page/Screenshot%202026-07-14%20at%209.06.03%E2%80%AFAM.png" alt="Hotel Indigo Pittsburgh wedding room block campaign" loading="lazy" />
  </div>
  </article>`;
+
+// New Year 2027 promotion. The only addition to the September homepage.
+// It disappears by itself after the end date in lib/flash-sale.ts.
+const SALE_STRIP = `
+<style id="archer-sale-strip-style">
+  .archer-sale-strip { position: relative; z-index: 100; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 14px; padding: 11px 20px; background: #14110d; border-bottom: 1px solid rgba(210, 164, 79, .38); color: #f7f0e5; font: 500 13px/1.5 Inter, ui-sans-serif, system-ui, sans-serif; text-align: center; text-decoration: none; }
+  .archer-sale-strip b { color: #e3bd73; font-weight: 700; font-size: 11px; letter-spacing: .16em; }
+  .archer-sale-strip u { text-underline-offset: 4px; text-decoration-color: rgba(227, 189, 115, .55); }
+  .archer-sale-strip:hover u { text-decoration-color: #e3bd73; }
+  .archer-sale-strip:focus-visible { outline: 2px solid #e3bd73; outline-offset: -4px; }
+</style>
+<a class="archer-sale-strip" href="/flash-sale"><b>NEW YEAR SPECIAL</b> <span>— Creative services from $49.</span> <u>Explore the sale →</u></a>`;
 
 function openingPriority(src: string) {
   const lower = src.toLowerCase();
@@ -499,7 +514,7 @@ export async function GET() {
     throw new Error("Archer homepage work library was not injected.");
   }
 
-  html = html.replace(/<body\b[^>]*>/i, (tag) => tag + `<a href="/flash-sale" style="display:block;position:relative;z-index:100;background:#d5f49a;color:#111715;padding:12px 20px;text-align:center;font:600 15px/1.5 system-ui,sans-serif;text-decoration:none">New Year special · Creative from $49 · Homepage concepts $99 →</a>`);
+  if (isSaleLive()) html = html.replace(/<body\b[^>]*>/i, (tag) => tag + SALE_STRIP);
 
   return new Response(html, {
     headers: {

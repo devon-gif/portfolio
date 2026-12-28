@@ -15,7 +15,8 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return {
-      // The public studio home is served directly by app/page.tsx.
+      // "/" is the September 2026 homepage: home-upgraded builds on legacy-home,
+      // which reads public/archer-preview/index.html. app/page.tsx is not served.
       beforeFiles: [
         { source: "/", destination: "/home-upgraded" },
         {
