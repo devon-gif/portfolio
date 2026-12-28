@@ -499,6 +499,8 @@ export async function GET() {
     throw new Error("Archer homepage work library was not injected.");
   }
 
+  html = html.replace(/<body\b[^>]*>/i, (tag) => tag + `<a href="/flash-sale" style="display:block;position:relative;z-index:100;background:#d5f49a;color:#111715;padding:12px 20px;text-align:center;font:600 15px/1.5 system-ui,sans-serif;text-decoration:none">New Year special · Creative from $49 · Homepage concepts $99 →</a>`);
+
   return new Response(html, {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
